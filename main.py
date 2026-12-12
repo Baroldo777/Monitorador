@@ -121,7 +121,7 @@ def main():
     with sync_playwright() as p:
         context = p.chromium.launch_persistent_context(
             user_data_dir=PERFIL_SESSAO,
-         args=["--no-sandbox", "--disable-dev-shm-usage",]   
+         args=["--no-sandbox", "--disable-dev-shm-usage"],  
          headless=False,
         )
         page = context.new_page()
