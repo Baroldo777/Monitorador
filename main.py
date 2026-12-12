@@ -117,12 +117,12 @@ def coletar_bolsa(page) -> str:
     return page.locator(SELETORES["preco_bolsa"]).first.inner_text().strip()
 
 
-def main():
+def main(): 
     with sync_playwright() as p:
         context = p.chromium.launch_persistent_context(
             user_data_dir=PERFIL_SESSAO,
-         args=["--no-sandbox", "--disable-dev-shm-usage"]   
-            headless=False,
+         args=["--no-sandbox", "--disable-dev-shm-usage",]   
+         headless=False,
         )
         page = context.new_page()
         page.goto(URL_JOGO, wait_until="domcontentloaded")
